@@ -4,6 +4,10 @@
     "ec1b0e5a": {
       "mavzu": "Kontekst berish",
       "post": "<b>Claude'ga kontekst bering</b>\n\n<b>Maslahat:</b> Savolni juda qisqa yozmang. Vazifa kimga va nima uchun kerakligini ayting. Claude maqsad, auditoriya va uslubni bilsa, javob umumiy bo'lmaydi, aynan sizning holatingizga mos chiqadi. Bir xil savolga turli kontekstda butunlay boshqacha javob olinadi.\n\nKontekst uchun 3 narsani yozing:\n• vazifa nima uchun kerak yoki siz kimsiz;\n• natijani kim o'qiydi yoki ishlatadi;\n• qanday uslub va hajm kerak.\n\n<b>Tayyor prompt:</b>\n<pre>Men kichik onlayn do'kon egasiman. Mijozlarimiz asosan 18-30 yoshli yoshlar. Yangi krossovkalar haqida Instagram uchun 3 ta qisqa post yoz. Uslub: samimiy, ortiqcha reklamasiz. Har biri 40 so'zdan oshmasin.</pre>\n\n<i>Xulosa: kontekst qancha aniq bo'lsa, javob shuncha foydali bo'ladi.</i>"
+    },
+    "9dcb04f3": {
+      "mavzu": "Javob formatini oldindan aytish",
+      "post": "<b>Javob formatini oldindan ayting</b>\n\nClaude'dan javob olishdan oldin uni qanday ko'rinishda kerakligini yozing: jadval, ro'yxat, qisqa xat yoki aniq so'zlar soni. Format aytilmasa, Claude o'zi taxmin qiladi va ko'pincha siz xohlagandan uzunroq yoki boshqacha yozadi.\n\nFormat haqida gapirganda uch narsani belgilang: shakl (ro'yxat, jadval), hajm (3 ta band, 100 so'z) va ohang (rasmiy, do'stona). Bu qayta so'rash va tahrirlashga ketadigan vaqtni tejaydi.\n\n<b>Tayyor misol:</b>\n<pre>Quyidagi mijoz shikoyatini o'qib chiq va javob yoz.\nFormat: 1) shikoyatning qisqa mohiyati (1 gap); 2) mijozga rasmiy, xushmuomala javob (80 so'z atrofida); 3) keyingi qadamlar (3 ta band).\n\nShikoyat: «Buyurtmam 5 kundan beri yetib kelmadi.»</pre>\n\n<i>Xulosa: format aniq aytilsa, javob birinchi urinishdayoq tayyor bo'ladi.</i>"
     }
   },
   "offset": 397215163
