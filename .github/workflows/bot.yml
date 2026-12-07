@@ -1,0 +1,57 @@
+name: Telegram avto-post
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+    - cron: "0 13 * * *"
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      command:
+        description: "Qaysi rejim"
+        type: choice
+        options: [generate, process]
+        default: generate
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Rejimni aniqlash va ishga tushirish
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}
+          TELEGRAM_ADMIN_ID: ${{ secrets.TELEGRAM_ADMIN_ID }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_COMMAND: ${{ inputs.command }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            if [ "$SCHEDULE" = "*/5 * * * *" ]; then CMD=process; else CMD=generate; fi
+          else
+            CMD="$INPUT_COMMAND"
+          fi
+          python bot.py "$CMD"
+
+      - name: Holatni saqlash
+        run: |
+          git config user.name "post-bot"
+          git config user.email "post-bot@users.noreply.github.com"
+          git add state.json
+          git diff --staged --quiet || (git commit -m "Bot holati yangilandi" && git pull --rebase && git push)
