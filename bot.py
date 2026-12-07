@@ -92,16 +92,25 @@ def generate_post(state):
         },
         json={
             "model": MODEL,
-            "max_tokens": 1500,
+            "max_tokens": 4000,
             "system": system,
             "messages": [{"role": "user", "content": user}],
         },
         timeout=120,
     )
     r.raise_for_status()
-    text = r.json()["content"][0]["text"].strip()
-    text = text.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-    return json.loads(text)
+    data = r.json()
+    # Faqat matn bloklarini olamiz (ichki "fikrlash" bloklari o'tkazib yuboriladi)
+    text = "".join(
+        b.get("text", "") for b in data.get("content", []) if b.get("type") == "text"
+    ).strip()
+    if not text:
+        raise RuntimeError(
+            f"Claude matn qaytarmadi (stop_reason={data.get('stop_reason')})"
+        )
+    # JSON'ni { dan } gacha ajratib olamiz
+    start, end = text.find("{"), text.rfind("}")
+    return json.loads(text[start : end + 1])
 
 
 def with_retries(state, send):
